@@ -80,6 +80,16 @@ Sterowalne: light, media_player, climate, switch.
 **Sprzęt wart uwagi:** odkurzacz `Scavel Mk.IV` (zgłaszał niski poziom wody
 w zbiorniku), kosiarka (`lawn_mower`), 4 kamery, klimatyzacja (`climate`).
 
+**Wspólna pamięć (cross-session, cross-device):**
+- Helper **`input_text.claude_memory`** (ikona 🧠, max 255 znaków) w HA służy
+  jako trwała, wspólna pamięć widoczna z KAŻDEJ sesji mającej dostęp do tego HA
+  (także telefon) — niezależnie od repo.
+- **Na starcie odczytaj** ten helper (`ha_get_state input_text.claude_memory`)
+  i **aktualizuj** po istotnych ustaleniach (`input_text.set_value`).
+- Trzymaj wpis zwięzły (limit 255 zn.). Dłuższy kontekst repo → ten plik
+  `CLAUDE.md`. Obie ścieżki razem = pełna ciągłość.
+- Utworzone przez sesję Claude Code; NIE usuwać.
+
 **Zasady pracy z HA (skill „home-assistant-best-practices"):**
 - Przed tworzeniem/edycją automatyzacji, skryptów, scen, dashboardów —
   przeczytać SKILL.md tego skilla i wskazane pliki referencyjne.
